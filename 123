@@ -3,3 +3,10 @@ oc get pods -A -o wide | grep -v -E 'pre-prod-dc-(kafka|admin|frontend|kms|merch
 
 
 oc exec -n <namespace-from-list> <pod-from-list> -- curl -kv -m 5 10.176.10.213:2001
+
+for NSX in pre-prod-dc-kafka-cdc pre-prod-dc-kafka-console pre-prod-dc-gemfire pre-prod-dc-communication pre-prod-dc-epay-common; do
+  P=$(oc get pods -n $NSX --field-selector=status.phase=Running -o name 2>/dev/null | head -1)
+  [ -z "$P" ] && { echo "$NSX: no running pod"; continue; }
+  echo "== $NSX $P =="
+  oc exec -n $NSX $P -- timeout 5 bash -c '</dev/tcp/10.176.10.213/2001' 2>/dev/null && echo CONNECTED || echo FAILED
+done
