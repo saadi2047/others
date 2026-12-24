@@ -10,3 +10,17 @@ for NSX in pre-prod-dc-kafka-cdc pre-prod-dc-kafka-console pre-prod-dc-gemfire p
   echo "== $NSX $P =="
   oc exec -n $NSX $P -- timeout 5 bash -c '</dev/tcp/10.176.10.213/2001' 2>/dev/null && echo CONNECTED || echo FAILED
 done
+
+
+
+chmod +x env-resources.sh
+./env-resources.sh
+
+
+./env-resources.sh nodes           # only nodes
+./env-resources.sh pods            # all pods, one table per environment
+./env-resources.sh pods uat2       # only one environment
+./env-resources.sh pods "uat.*"    # all uat environments
+./env-resources.sh total           # total per environment
+CSV=1 ./env-resources.sh pods > pods.csv    # for Excel
+
