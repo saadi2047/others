@@ -1,0 +1,5 @@
+oc get ns -l '!eip' | grep -i pre-prod-dc
+oc get pods -A -o wide | grep -v -E 'pre-prod-dc-(kafka|admin|frontend|kms|merchant|notification|rns|simulators|transaction)|openshift-|kube-' | grep Running | head -20
+
+
+oc exec -n <namespace-from-list> <pod-from-list> -- curl -kv -m 5 10.176.10.213:2001
