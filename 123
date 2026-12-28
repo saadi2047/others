@@ -1,11 +1,8 @@
-POD=$(oc get pod -o name | grep admin-portal-adminportalservice | head -1)
+# Current usage per container
+oc adm top $POD --containers
 
-# Which container restarted, reason and exit code
-oc get $POD -o jsonpath='{range .status.containerStatuses[*]}{.name}{"  restarts="}{.restartCount}{"  reason="}{.lastState.terminated.reason}{"  exit="}{.lastState.terminated.exitCode}{"  finished="}{.lastState.terminated.finishedAt}{"\n"}{end}'
+# JVM memory settings
+oc exec $POD -c adminportalservice -- sh -c 'tr "\0" " " < /proc/1/cmdline; echo; env | grep -E "^(JAVA_OPTS|JAVA_TOOL_OPTIONS|JDK_JAVA_OPTIONS|JAVA_OPTS_APPEND)="'
 
-# Probe failures and limits
-oc describe $POD | grep -iE "liveness|readiness|startup|unhealthy|killing|back-off|limits|memory"
-
-# Last lines before the crash
-C=$(oc get $POD -o jsonpath='{.status.containerStatuses[?(@.restartCount>0)].name}' | awk '{print $1}')
-oc logs $POD -c $C --previous --tail=200
+# Was list/ALL called just before the kill?
+oc logs $POD -c adminportalservice --previous | grep "list/ALL" | cut -c1-200 | tail -5
