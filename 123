@@ -18,3 +18,8 @@ oc get rs -o wide | grep admin-portal-adminportalservice
 
 # Current memory use
 oc adm top ${POD/\// } --containers
+
+
+oc get pod -n dev-admin -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{range .spec.containers[*]}{"   "}{.name}{"  "}{.resources}{"\n"}{end}{end}'
+
+oc get limitrange -n dev-admin -o yaml
