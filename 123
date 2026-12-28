@@ -1,22 +1,7 @@
 Hi team,
 
-We raised this with Red Hat (case 07843401) and shared packet captures from our worker nodes. Red Hat has confirmed that OpenShift and the EgressIP setup are working correctly, and that the traffic is being dropped in the external network. Their reply is attached.
+We checked this issue with Red Hat (case 07843401). Based on the packet captures from our worker nodes, Red Hat has confirmed that the OpenShift side is working fine and the traffic is being dropped in the external network. Please see the attached screenshot of their reply.
 
-From the captures taken on 23 Dec, our SYN packets leave the cluster with the correct source IPs, but nothing comes back from 10.176.10.213: no SYN-ACK, no reset and no ICMP error.
+Our pods connect to 10.176.10.213 (TCP 2001 and 2005) using egress IPs 10.191.153.200, 10.191.153.201 and 10.191.153.202. Could you please check and allow these from your side?
 
-10.191.153.200 → 10.176.10.213:2001 at 09:34:43 UTC (15:04:43 IST)
-10.191.153.202 → 10.176.10.213:2001 at 09:43:28 UTC (15:13:28 IST), repeated several times
-
-From the same worker nodes, using the node IPs (10.191.153.99, .106, .110), the same ports connect fine.
-
-Could you please check and fix the following for 10.191.153.200, 10.191.153.201 and 10.191.153.202:
-
-Allow traffic to 10.176.10.213 on TCP 2001 and 2005 in every firewall on the path. .201 is missing from the current rule, and the RBL UAT rule covers only ports 2001–2003.
-Check the firewall logs for the times above, to see where the packets are dropped.
-Confirm there is a valid return route to these IPs, both on the network side and on the IPH MQ host.
-Check the ARP entries for these IPs on the gateway, since they recently moved between nodes.
-
-Please let us know once done, and we will test again from our side.
-
-Regards,
-Saadi
+Please let us know once done, and we will test again.
