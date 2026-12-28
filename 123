@@ -23,3 +23,8 @@ oc adm top ${POD/\// } --containers
 oc get pod -n dev-admin -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{range .spec.containers[*]}{"   "}{.name}{"  "}{.resources}{"\n"}{end}{end}'
 
 oc get limitrange -n dev-admin -o yaml
+
+
+POD=$(oc get pod -n dev-admin -o name | grep admin-portal-adminportalservice | head -1)
+oc adm top pod ${POD#pod/} -n dev-admin --containers
+oc get $POD -n dev-admin
