@@ -6,3 +6,15 @@ oc exec $POD -c adminportalservice -- sh -c 'tr "\0" " " < /proc/1/cmdline; echo
 
 # Was list/ALL called just before the kill?
 oc logs $POD -c adminportalservice --previous | grep "list/ALL" | cut -c1-200 | tail -5
+
+
+POD=$(oc get pod -o name | grep admin-portal-adminportalservice | head -1)
+
+# New memory limit and image
+oc get $POD -o jsonpath='{range .spec.containers[?(@.name=="adminportalservice")]}{.image}{"\n"}{.resources}{"\n"}{end}'
+
+# Compare with the old and new ReplicaSets
+oc get rs -o wide | grep admin-portal-adminportalservice
+
+# Current memory use
+oc adm top ${POD/\// } --containers
