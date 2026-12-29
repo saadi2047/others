@@ -11,3 +11,6 @@ oc logs -n perf-simulators deploy/stubs-stubsservice --since=1h | grep -icE "err
 oc logs -n perf-transaction deploy/payment-paymentservice --since=10m | grep -iE "UpiVpaQrClientService|response" | head -5
 
 oc get deploy stubs-stubsservice -n perf-simulators -o yaml | grep -iE "asc|cert|pgp|secretName"
+
+
+oc get cm -n perf-simulators -o yaml | grep -iE "pgp|\.asc|publickey|privatekey" | head
