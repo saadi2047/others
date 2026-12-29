@@ -1,3 +1,5 @@
 oc get pods -n pre-prod-istio-system -o wide
 oc logs -n pre-prod-istio-system deploy/pre-prod-istio-gateway --since=1h | grep -icE "reset|tls|error"
 oc get events -n pre-prod-istio-system --sort-by=.lastTimestamp | tail -15
+
+for p in $(oc get pods -n pre-prod-istio-system -o name | grep gateway); do echo $p; oc logs -n pre-prod-istio-system $p -c istio-proxy --since=2h | grep -icE "reset|tls|error"; done
