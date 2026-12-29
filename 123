@@ -1,5 +1,13 @@
-oc get pods -n pre-prod-istio-system -o wide
-oc logs -n pre-prod-istio-system deploy/pre-prod-istio-gateway --since=1h | grep -icE "reset|tls|error"
-oc get events -n pre-prod-istio-system --sort-by=.lastTimestamp | tail -15
 
-for p in $(oc get pods -n pre-prod-istio-system -o name | grep gateway); do echo $p; oc logs -n pre-prod-istio-system $p -c istio-proxy --since=2h | grep -icE "reset|tls|error"; done
+for n in perf-istio-system pre-prod-istio-system; do for p in $(oc get pods -n $n -o name | grep gateway); do echo "$n $p $(oc logs -n $n $p -c istio-proxy --since=2h 2>/dev/null | grep -icE 'reset|tls|error')"; done; done
+
+oc get pods -n perf-istio-system -o wide
+oc adm top pod -n perf-istio-system
+
+
+oc get pods -n perf-transaction -o wide
+oc get events -n perf-transaction --sort-by=.lastTimestamp | tail -20
+oc get hpa -n perf-transaction
+
+
+oc logs -n perf-transaction deploy/txn-transactionservice -c istio-proxy --since=2h | grep -icE 'reset|tls|error'
