@@ -22,3 +22,10 @@ ps -ef | grep [g]rafana
 systemctl status grafana-server --no-pager
 sudo podman ps | grep -i grafana
 uname -m
+
+
+hostname -I
+oc whoami --show-server
+oc get nodes -o wide | grep 10.177.141.26
+oc get svc -A -o wide | grep 10.177.141.26
+oc get pods -A -o wide | grep -i grafana
