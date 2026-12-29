@@ -1,18 +1,3 @@
-
-for n in perf-istio-system pre-prod-istio-system; do for p in $(oc get pods -n $n -o name | grep gateway); do echo "$n $p $(oc logs -n $n $p -c istio-proxy --since=2h 2>/dev/null | grep -icE 'reset|tls|error')"; done; done
-
-oc get pods -n perf-istio-system -o wide
-oc adm top pod -n perf-istio-system
-
-
-oc get pods -n perf-transaction -o wide
-oc get events -n perf-transaction --sort-by=.lastTimestamp | tail -20
-oc get hpa -n perf-transaction
-
-
-oc logs -n perf-transaction deploy/txn-transactionservice -c istio-proxy --since=2h | grep -icE 'reset|tls|error'
-
-
-
-oc describe hpa txn-transactionservice-hpa -n perf-transaction | tail -15
-oc get events -n perf-transaction | grep -iE "Rescale|Killing|Evict"
+oc logs -n perf-transaction deploy/payment-paymentservice --since=6h | grep -c decryptPayload
+oc logs -n perf-transaction deploy/payment-paymentservice --since=6h | grep decryptPayload | head -1
+oc logs -n perf-transaction deploy/payment-paymentservice --since=1h | grep -A15 -m1 "decryptPayload"
