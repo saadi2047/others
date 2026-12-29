@@ -16,3 +16,9 @@ oc get deploy stubs-stubsservice -n perf-simulators -o yaml | grep -iE "asc|cert
 oc get cm -n perf-simulators -o yaml | grep -iE "pgp|\.asc|publickey|privatekey" | head
 
 oc exec -n perf-transaction deploy/payment-paymentservice -- cat /certs/SBI0000000032588_UAT_1224_PublicKey.asc | gpg --show-keys
+
+
+ps -ef | grep [g]rafana
+systemctl status grafana-server --no-pager
+sudo podman ps | grep -i grafana
+uname -m
