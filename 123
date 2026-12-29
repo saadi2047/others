@@ -6,3 +6,8 @@ oc logs -n perf-transaction deploy/payment-paymentservice --since=1h | grep -A15
 oc get pods -n perf-simulators -o wide
 oc logs -n perf-simulators deploy/stubs-stubsservice --since=1h | grep -i signVerifyIntent | tail -5
 oc logs -n perf-simulators deploy/stubs-stubsservice --since=1h | grep -icE "error|exception"
+
+
+oc logs -n perf-transaction deploy/payment-paymentservice --since=10m | grep -iE "UpiVpaQrClientService|response" | head -5
+
+oc get deploy stubs-stubsservice -n perf-simulators -o yaml | grep -iE "asc|cert|pgp|secretName"
