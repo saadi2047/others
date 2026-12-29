@@ -11,3 +11,8 @@ oc get hpa -n perf-transaction
 
 
 oc logs -n perf-transaction deploy/txn-transactionservice -c istio-proxy --since=2h | grep -icE 'reset|tls|error'
+
+
+
+oc describe hpa txn-transactionservice-hpa -n perf-transaction | tail -15
+oc get events -n perf-transaction | grep -iE "Rescale|Killing|Evict"
