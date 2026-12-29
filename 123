@@ -1,30 +1,3 @@
-# Current usage per container
-oc adm top $POD --containers
-
-# JVM memory settings
-oc exec $POD -c adminportalservice -- sh -c 'tr "\0" " " < /proc/1/cmdline; echo; env | grep -E "^(JAVA_OPTS|JAVA_TOOL_OPTIONS|JDK_JAVA_OPTIONS|JAVA_OPTS_APPEND)="'
-
-# Was list/ALL called just before the kill?
-oc logs $POD -c adminportalservice --previous | grep "list/ALL" | cut -c1-200 | tail -5
-
-
-POD=$(oc get pod -o name | grep admin-portal-adminportalservice | head -1)
-
-# New memory limit and image
-oc get $POD -o jsonpath='{range .spec.containers[?(@.name=="adminportalservice")]}{.image}{"\n"}{.resources}{"\n"}{end}'
-
-# Compare with the old and new ReplicaSets
-oc get rs -o wide | grep admin-portal-adminportalservice
-
-# Current memory use
-oc adm top ${POD/\// } --containers
-
-
-oc get pod -n dev-admin -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{range .spec.containers[*]}{"   "}{.name}{"  "}{.resources}{"\n"}{end}{end}'
-
-oc get limitrange -n dev-admin -o yaml
-
-
-POD=$(oc get pod -n dev-admin -o name | grep admin-portal-adminportalservice | head -1)
-oc adm top pod ${POD#pod/} -n dev-admin --containers
-oc get $POD -n dev-admin
+oc get pods -n pre-prod-istio-system -o wide
+oc logs -n pre-prod-istio-system deploy/pre-prod-istio-gateway --since=1h | grep -icE "reset|tls|error"
+oc get events -n pre-prod-istio-system --sort-by=.lastTimestamp | tail -15
