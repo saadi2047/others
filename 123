@@ -1,10 +1,7 @@
+oc describe nodes | grep -E "^Name:|KubeletReady"
+
+
+oc logs uat-kafka-connect-mq-connect-0 -n uat-kafka --previous --tail=30
+
+
 oc describe pod -n uat-kafka -l strimzi.io/name=uat-kafka-cluster-cruise-control | grep -A6 "Last State"
-
-
-oc describe pod -n uat-kafka -l strimzi.io/name=uat-kafka-cluster-cruise-control | grep -A3 Limits
-
-
-oc describe pod -n uat-kafka -l strimzi.io/cluster=uat-kafka-connect-mq | grep -A6 "Last State"
-
-
-oc logs uat-kafka-connect-mq-connect-1 -n uat-kafka --previous --tail=30
