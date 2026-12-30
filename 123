@@ -1,11 +1,7 @@
 oc get kafka dev-kafka-cluster -n dev-kafka -o yaml | grep -A40 "cruiseControl:" | grep -i probe
 
 
-    {{- with .Values.kafka.cruiseControl.livenessProbe }}
-    livenessProbe:
-      {{- toYaml . | nindent 6 }}
-    {{- end }}
-    {{- with .Values.kafka.cruiseControl.readinessProbe }}
-    readinessProbe:
-      {{- toYaml . | nindent 6 }}
-    {{- end }}
+oc describe pod -n dev-kafka -l strimzi.io/name=dev-kafka-cluster-cruise-control | grep -E "Liveness|Readiness"
+
+
+oc get pod -n dev-kafka | grep -E "broker|cruise"
