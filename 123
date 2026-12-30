@@ -1,7 +1,4 @@
-oc get kafka dev-kafka-cluster -n dev-kafka -o yaml | grep -A40 "cruiseControl:" | grep -i probe
+oc get kafkaconnector -n dev-kafka -o custom-columns=NAME:.metadata.name,CONN:.status.connectorStatus.connector.state,TASK:.status.connectorStatus.tasks[0].state
 
 
-oc describe pod -n dev-kafka -l strimzi.io/name=dev-kafka-cluster-cruise-control | grep -E "Liveness|Readiness"
-
-
-oc get pod -n dev-kafka | grep -E "broker|cruise"
+oc get kafkaconnector neft-mis-mq-source -n dev-kafka -o yaml | grep deadletterqueue.topic.name
