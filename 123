@@ -1,9 +1,10 @@
-oc describe pod dev-kafka-connect-s3-connect-0 -n dev-kafka | grep -A6 "Last State"
+oc describe pod -n uat-kafka -l strimzi.io/name=uat-kafka-cluster-cruise-control | grep -A6 "Last State"
 
 
-oc get pod -n uat-kafka | grep cruise
-
-oc describe pod uat-kafka-cluster-cruise-control-dcddb9b7b-nd815 -n uat-kafka | grep -A6 "Last State"
+oc describe pod -n uat-kafka -l strimzi.io/name=uat-kafka-cluster-cruise-control | grep -A3 Limits
 
 
-oc logs dev-kafka-connect-s3-connect-0 -n dev-kafka --previous --tail=40
+oc describe pod -n uat-kafka -l strimzi.io/cluster=uat-kafka-connect-mq | grep -A6 "Last State"
+
+
+oc logs uat-kafka-connect-mq-connect-1 -n uat-kafka --previous --tail=30
