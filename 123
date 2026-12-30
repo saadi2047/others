@@ -1,31 +1,9 @@
-oc logs -n perf-transaction deploy/payment-paymentservice --since=6h | grep -c decryptPayload
-oc logs -n perf-transaction deploy/payment-paymentservice --since=6h | grep decryptPayload | head -1
-oc logs -n perf-transaction deploy/payment-paymentservice --since=1h | grep -A15 -m1 "decryptPayload"
+oc describe pod dev-kafka-connect-s3-connect-0 -n dev-kafka | grep -A6 "Last State"
 
 
-oc get pods -n perf-simulators -o wide
-oc logs -n perf-simulators deploy/stubs-stubsservice --since=1h | grep -i signVerifyIntent | tail -5
-oc logs -n perf-simulators deploy/stubs-stubsservice --since=1h | grep -icE "error|exception"
+oc get pod -n uat-kafka | grep cruise
+
+oc describe pod uat-kafka-cluster-cruise-control-dcddb9b7b-nd815 -n uat-kafka | grep -A6 "Last State"
 
 
-oc logs -n perf-transaction deploy/payment-paymentservice --since=10m | grep -iE "UpiVpaQrClientService|response" | head -5
-
-oc get deploy stubs-stubsservice -n perf-simulators -o yaml | grep -iE "asc|cert|pgp|secretName"
-
-
-oc get cm -n perf-simulators -o yaml | grep -iE "pgp|\.asc|publickey|privatekey" | head
-
-oc exec -n perf-transaction deploy/payment-paymentservice -- cat /certs/SBI0000000032588_UAT_1224_PublicKey.asc | gpg --show-keys
-
-
-ps -ef | grep [g]rafana
-systemctl status grafana-server --no-pager
-sudo podman ps | grep -i grafana
-uname -m
-
-
-hostname -I
-oc whoami --show-server
-oc get nodes -o wide | grep 10.177.141.26
-oc get svc -A -o wide | grep 10.177.141.26
-oc get pods -A -o wide | grep -i grafana
+oc logs dev-kafka-connect-s3-connect-0 -n dev-kafka --previous --tail=40
