@@ -2,3 +2,6 @@ oc get kafkaconnector -n dev-kafka -o custom-columns=NAME:.metadata.name,CONN:.s
 
 
 oc get kafkaconnector neft-mis-mq-source -n dev-kafka -o yaml | grep deadletterqueue.topic.name
+
+
+oc get kafkaconnector -n dev-kafka -o custom-columns=NAME:.metadata.name,CONN:.status.connectorStatus.connector.state
