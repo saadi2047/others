@@ -1,5 +1,11 @@
-oc logs -n uat-kafka -l strimzi.io/name=uat-kafka-cluster-cruise-control --previous --tail=40
+oc get kafka dev-kafka-cluster -n dev-kafka -o yaml | grep -A40 "cruiseControl:" | grep -i probe
 
 
-
-oc get kafka uat-kafka-cluster -n uat-kafka -o yaml | grep -A25 "cruiseControl:"
+    {{- with .Values.kafka.cruiseControl.livenessProbe }}
+    livenessProbe:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
+    {{- with .Values.kafka.cruiseControl.readinessProbe }}
+    readinessProbe:
+      {{- toYaml . | nindent 6 }}
+    {{- end }}
