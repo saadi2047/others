@@ -1,7 +1,5 @@
-oc describe nodes | grep -E "^Name:|KubeletReady"
+oc logs -n uat-kafka -l strimzi.io/name=uat-kafka-cluster-cruise-control --previous --tail=40
 
 
-oc logs uat-kafka-connect-mq-connect-0 -n uat-kafka --previous --tail=30
 
-
-oc describe pod -n uat-kafka -l strimzi.io/name=uat-kafka-cluster-cruise-control | grep -A6 "Last State"
+oc get kafka uat-kafka-cluster -n uat-kafka -o yaml | grep -A25 "cruiseControl:"
