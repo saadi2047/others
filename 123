@@ -5,3 +5,8 @@ oc get kafkaconnector neft-mis-mq-source -n dev-kafka -o yaml | grep deadletterq
 
 
 oc get kafkaconnector -n dev-kafka -o custom-columns=NAME:.metadata.name,CONN:.status.connectorStatus.connector.state
+
+
+
+
+            "pod": "-".join((t.get("worker_id") or cs.get("connector", {}).get("worker_id", "-")).split(".")[0].split("-")[-2:]),
